@@ -51,9 +51,6 @@ INT80:
 ;include things here
 %include "functions.asm"
 
-message:
-    db "hello, world", 0x00
-
 
     ; end of code space
     times 32752 - ($ - $$) db 0x90
