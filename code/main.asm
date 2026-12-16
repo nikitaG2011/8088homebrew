@@ -3,8 +3,11 @@
 BITS 16
 ORG 0x8000
 
-lcd_cmd		equ 0x0030
-lcd_data	equ 0x0031
+uart_data		equ	0x0020
+uart_status		equ	0x0021
+uart_cmd		equ	0x0022
+uart_ctrl		equ	0x0023
+
 led_port	equ	0x0000
 
 init:
@@ -23,21 +26,30 @@ init:
     mov ax, cs
     stosw
 	sti
+	
+	call UART_INIT
 
-    call LCD_INIT
+    
 	
 code:
 	mov		al,			0xAA
 	out 	led_port, 	al 
 	
-	mov 	al, 		'h'
-	call LCD_PRINT
-	mov 	al, 		'e'
-	call LCD_PRINT
-	mov 	al, 		'l'
-	call LCD_PRINT
-	mov 	al, 		'o'
-	call LCD_PRINT
+	mov		al,		'H'
+	call PUT_CHAR
+	
+	mov		al,		'E'
+	call PUT_CHAR
+	
+	mov		al,		'L'
+	call PUT_CHAR
+	
+	mov		al,		'L'
+	call PUT_CHAR
+	
+	mov		al,		'O'
+	call PUT_CHAR
+	
 	
 	HLT
 	
